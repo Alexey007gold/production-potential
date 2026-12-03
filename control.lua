@@ -26,7 +26,7 @@ local function show_gui(player)
     all = all + 1
   end
 
-  build_titlebar(frame, produced, all)
+  build_titlebar(frame)
   frame.style.minimal_width = 272
 
   local inner_frame = frame.add({
@@ -39,6 +39,11 @@ local function show_gui(player)
   })
   scroll_pane.style.padding = { 4, 4, 4, 4 }
   scroll_pane.style.vertically_stretchable = true
+
+  scroll_pane.add({
+    type = "label",
+    caption = "(" .. tostring(produced) .. "/" .. tostring(all) .. ")"
+  })
 
   local items = {}
   for _, item in ipairs(sorted_potential) do
@@ -78,7 +83,7 @@ local function show_gui(player)
   storage[player.index].items = items
 end
 
-function build_titlebar(frame, produced, all)
+function build_titlebar(frame)
   local flow = frame.add({
     name = "titlebar",
     type = "flow",
@@ -87,7 +92,7 @@ function build_titlebar(frame, produced, all)
   flow.add({
     type = "label",
     style = "frame_title",
-    caption = "Potential (" .. tostring(produced) .. "/" .. tostring(all) .. ")",
+    caption = "Potential",
     ignored_by_interaction = true
   })
   flow.style.horizontal_spacing = 8
